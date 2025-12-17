@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>System Notice</title>
+  <style>
+    :root{
+      --bg1:#0b1220; --bg2:#071026; --accent:#ffb020; --text:#e7f0ff;
+      --muted:#9fb0c8; --success:#10b981;
+    }
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;background:
+      linear-gradient(180deg,var(--bg2),var(--bg1)); color:var(--text); display:flex; align-items:center; justify-content:center;}
+    .panel{width:880px; max-width:95vw; border-radius:12px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow:0 18px 50px rgba(2,6,23,0.7); padding:28px; overflow:hidden; position:relative;}
+    .header{display:flex; align-items:center; gap:14px;}
+    .shield{width:64px; height:64px; border-radius:12px; background:linear-gradient(180deg,#052035,#08304a); display:flex; align-items:center; justify-content:center; box-shadow:0 6px 18px rgba(2,6,23,0.6);}
+    .shield svg{width:36px;height:36px; opacity:0.95;}
+    h1{margin:0;font-size:20px;}
+    p.lead{color:var(--muted); margin:6px 0 18px;}
+    .statusRow{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    .left{flex:1}
+    .progressWrap{background:rgba(255,255,255,0.03); border-radius:12px; padding:14px; margin-top:10px;}
+    .progressBar{height:14px; background:rgba(255,255,255,0.03); border-radius:10px; position:relative; overflow:hidden;}
+    .progressFill{height:100%; width:0%; background:linear-gradient(90deg,var(--accent), #ff7a59); transition:width 0.3s linear;}
+    .meta{font-size:13px; color:var(--muted); margin-top:10px;}
+    .bigCounter{font-weight:800; font-size:42px; letter-spacing:1px;}
+    .actions{margin-top:18px; display:flex; gap:10px;}
+    button{padding:10px 14px; border-radius:10px; border:none; cursor:pointer; font-weight:700;}
+    .btnReveal{background:var(--accent); color:#07202a;}
+    .btnForce{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--text);}
+    /* Reveal overlay */
+    .revealOverlay{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(2,6,23,0.72); color:var(--text);
+      flex-direction:column; gap:8px; padding:20px; text-align:center; transform:scale(0.98); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s;}
+    .revealOverlay.show{opacity:1; pointer-events:auto; transform:scale(1);}
+    .revealBox{background:linear-gradient(180deg,#0c1b27,#07131a); padding:28px; border-radius:12px; box-shadow:0 14px 40px rgba(2,6,23,0.6);}
+    .revealBox h2{margin:0 0 6px; font-size:28px;}
+    .revealBox p{margin:0 0 12px; color:var(--muted);}
+    .smallNote{font-size:13px; color:var(--muted); margin-top:10px;}
+    @media(max-width:620px){
+      .bigCounter{font-size:30px;}
+      .panel{padding:18px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="panel" id="panel">
+    <div class="header">
+      <div class="shield" aria-hidden="true">
+        <!-- shield icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l7 3v5c0 5-3.4 9.7-7 11-3.6-1.3-7-6-7-11V5l7-3z"></path>
+          <path d="M9.5 11.5l1.8 2.1L15 9" stroke-width="1.6"></path>
+        </svg>
+      </div>
+      <div>
+        <h1 id="title">System Security Check</h1>
+        <p class="lead" id="lead">A quick automated check is running. Please wait — this will only take a moment.</p>
+      </div>
+      <div style="margin-left:auto;text-align:right">
+        <div class="bigCounter" id="timer">00:30</div>
+        <div class="meta">Auto-verified • no data collected</div>
+      </div>
+    </div>
+
+    <div class="progressWrap" aria-hidden="false">
+      <div class="statusRow">
+        <div class="left">
+          <div style="display:flex; justify-content:space-between; gap:12px;">
+            <div style="font-weight:700">Checking network integrity</div>
+            <div id="percent" style="font-weight:800">0%</div>
+          </div>
+          <div class="progressBar" style="margin-top:10px;">
+            <div class="progressFill" id="fill"></div>
+          </div>
+          <div class="meta" id="meta">Scanning: ports • TLS certs • session tokens</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btnReveal" id="revealNow">Reveal Now</button>
+        <button class="btnForce" id="forceReveal">I'm ready — reveal</button>
+      </div>
+    </div>
+ 
+    <div class="revealOverlay" id="overlay" role="dialog" aria-hidden="true">
+      <div class="revealBox" id="revealBox">
+        <img src="/images/alert.png" style="width: 25px ; height: 25px;" alt="alert">
+        <p id="revealText">WhatsApp Hacked !</p>
+        <button ><a style="text-decoration: none; color: black;" href="https://www.whatsapp.com/contact/">Recover Account now</a></button>
+        <div style="display:flex; gap:10px; justify-content:center; margin-top:12px;">
+          <button onclick="closeOverlay()" style="padding:10px 14px; border-radius:10px; border:none; font-weight:700; background:#111; color:var(--text)"> <a href="https://www.whatsapp.com/contact/" style="text-decoration: none; color: rgb(255, 255, 255); ">Okay</a></button>
+          <button onclick="copyApology()" style="padding:10px 14px; border-radius:10px; border:none; font-weight:700; background:var(--success); color:#012" ><a href="https://www.whatsapp.com/contact/" style="text-decoration: none; color: white;">Contact Support</a></button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // CONFIG: seconds to wait before auto reveal
+    let WAIT_SECONDS = 30;
+
+    const timerEl = document.getElementById('timer');
+    const fillEl = document.getElementById('fill');
+    const percentEl = document.getElementById('percent');
+    const metaEl = document.getElementById('meta');
+    const overlay = document.getElementById('overlay');
+    const titleEl = document.getElementById('title');
+    const leadEl = document.getElementById('lead');
+
+    let seconds = WAIT_SECONDS;
+    timerEl.textContent = new Date(seconds * 1000).toISOString().substr(14,5);
+
+    // progress animation: distribute progress over WAIT_SECONDS
+    let elapsed = 0;
+    const tick = 250; // ms
+    const totalTicks = Math.ceil((WAIT_SECONDS*1000)/tick);
+    const interval = setInterval(()=>{
+      elapsed++;
+      const pct = Math.min(100, Math.round((elapsed/totalTicks)*100));
+      fillEl.style.width = pct + '%';
+      percentEl.textContent = pct + '%';
+      // update timer display each second
+      if (elapsed % (1000/tick) === 0){
+        seconds--;
+        timerEl.textContent = new Date(Math.max(0, seconds) * 1000).toISOString().substr(14,5);
+      }
+      if (elapsed >= totalTicks){
+        clearInterval(interval);
+        doReveal();
+      }
+    }, tick);
+
+    function doReveal(){
+      // change visible copy then show overlay
+      titleEl.textContent = "Attention";
+      leadEl.textContent = "Automated check complete.";
+      // small delay to feel natural
+      setTimeout(()=> showOverlay(), 400);
+    }
+
+    function showOverlay(){
+      overlay.classList.add('show');
+      overlay.setAttribute('aria-hidden','false');
+      // change reveal content explicitly
+      document.getElementById('revealTitle').textContent = "This was a prank! 😄";
+      document.getElementById('revealText').textContent = "Relax — nothing was accessed. Send a friendly message now!";
+    }
+
+    function closeOverlay(){
+      overlay.classList.remove('show');
+      overlay.setAttribute('aria-hidden','true');
+    }
+
+    document.getElementById('revealNow').addEventListener('click', ()=>{
+      clearInterval(interval);
+      showOverlay();
+    });
+    document.getElementById('forceReveal').addEventListener('click', ()=>{
+      clearInterval(interval);
+      showOverlay();
+    });
+
+    function copyApology(){
+      const apology = "Sorry! That was just a harmless prank 😅 — hope you aren't mad! Coffee on me?";
+      navigator.clipboard?.writeText(apology).then(()=> {
+        document.getElementById('smallNote').textContent = "Copied to clipboard — paste and send!";
+      }).catch(()=> {
+        document.getElementById('smallNote').textContent = "Couldn't copy automatically. Select and copy manually:";
+      });
+    }
+  </script>
+</body>
+</html>
